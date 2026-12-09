@@ -5,35 +5,37 @@
 <style>
 *{box-sizing:border-box;margin:0}
 body{font-family:'Bahnschrift','Segoe UI',Arial,sans-serif;color:#fff}
+.k0{--c:var(--c0)}.k1{--c:var(--c1)}
 /* ===== OVERLAY ===== */
 body.ov{background:transparent;overflow:hidden}
-#sb{position:fixed;top:24px;left:50%;transform:translateX(-50%);display:flex;height:86px;font-weight:700}
-.team{display:flex;align-items:center;gap:12px;padding:0 18px;min-width:380px;background:linear-gradient(90deg,#0a0e18,var(--c) 220%)}
-.team.t0{clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%);border-bottom:5px solid var(--c);flex-direction:row}
-.team.t1{clip-path:polygon(16px 0,100% 0,100% 100%,0 100%);border-bottom:5px solid var(--c);flex-direction:row-reverse;background:linear-gradient(270deg,#0a0e18,var(--c) 220%)}
-.logo{width:62px;height:62px;object-fit:contain;flex:none}
-.logo:not([src]),.logo[src='']{visibility:hidden}
-.info{flex:1;min-width:0}
-.t1 .info{text-align:right}
-.nm{font-size:27px;letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
-.pips{display:flex;gap:6px;margin-top:5px;height:10px}
-.t1 .pips{justify-content:flex-end}
-.pip{width:26px;height:8px;background:#ffffff33;transform:skewX(-20deg)}
-.pip.on{background:#fff;box-shadow:0 0 8px var(--c)}
-.sc{font-size:66px;line-height:1;width:84px;text-align:center;font-variant-numeric:tabular-nums}
-#clk{width:190px;background:#05070d;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:5px solid #fff}
-#time{font-size:50px;line-height:1;font-variant-numeric:tabular-nums}
-#time.ot{color:#ffd23f}
-#time.stop{opacity:.55}
-#bo{font-size:13px;opacity:.7;margin-top:3px;letter-spacing:1px}
-#goal{position:fixed;top:128px;left:50%;width:760px;height:120px;margin-left:-380px;opacity:0;pointer-events:none;
- background:linear-gradient(90deg,transparent,var(--gc) 15%,var(--gc) 85%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center}
-#goal .gt{font-size:64px;font-style:italic;letter-spacing:6px;line-height:1;text-shadow:0 3px 0 #0006}
-#goal .gn{font-size:26px;text-transform:uppercase;letter-spacing:3px}
-#goal.on{animation:g 3.8s ease-out}
-@keyframes g{0%{opacity:0;transform:scaleX(.2)}8%{opacity:1;transform:scaleX(1.06)}14%{transform:scaleX(1)}85%{opacity:1}100%{opacity:0}}
-.sc.flash{animation:f 1.4s ease-out}
-@keyframes f{0%,40%{transform:scale(1.5);color:var(--c)}100%{transform:scale(1)}}
+#sb{position:fixed;top:14px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-weight:700}
+#hd{background:#0a0e18;font-size:13px;letter-spacing:1.5px;padding:3px 28px;text-transform:uppercase;white-space:nowrap}
+#hd:empty{display:none}
+#row{display:flex;align-items:stretch;height:64px}
+.nm{width:300px;display:flex;align-items:center;justify-content:center;font-size:26px;text-transform:uppercase;background:var(--c);position:relative}
+.nt{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evt{position:absolute;top:100%;left:0;right:0;height:28px;background:#fff;color:#0a0e18;font-size:17px;letter-spacing:2px;display:flex;align-items:center;justify-content:center;transform:scaleY(0);transform-origin:top;border-bottom:4px solid var(--c)}
+.evt.on{animation:e 3s ease-out}
+@keyframes e{0%{transform:scaleY(0)}8%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+.nm.flash{animation:fl 1.2s ease-out}
+@keyframes fl{0%,30%{filter:brightness(1.7)}100%{filter:none}}
+#mid{display:flex;flex-direction:column}
+#cells{display:flex;height:100%}
+.lg{width:64px;background:#0a0e18;display:flex;align-items:center;justify-content:center}
+.lg img{width:50px;height:50px;object-fit:contain}
+.lg img:not([src]){display:none}
+.sc{width:62px;background:var(--c);font-size:46px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.sc.flash{animation:sf 1s ease-out}
+@keyframes sf{0%,30%{transform:scale(1.35)}100%{transform:scale(1)}}
+#time{width:170px;background:#fff;color:#0a0e18;font-size:46px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+#time.ot{color:#d4001a}#time.stop{opacity:.75}
+#pp{display:flex;height:7px;background:#0a0e18}
+.ph{flex:1;display:flex;gap:4px;padding:0 4px;align-items:center}
+.ph.k1{flex-direction:row-reverse}
+.pip{flex:1;height:5px;background:#3a3f4c}.pip.on{background:var(--c)}
+.pl{position:fixed;top:14px;width:290px}
+#pl0{left:0}#pl1{right:0;text-align:right}
+.pn{height:34px;margin-bottom:6px;background:#0a0e18cc;border-bottom:3px solid var(--c);padding:0 14px;font-size:19px;line-height:31px;text-transform:uppercase}
 /* ===== CONTROL ===== */
 body.ct{background:#10131c;padding:12px;font-size:14px}
 body.ct h2{font-size:15px;margin:14px 0 6px;color:#9fb0d0}
@@ -51,47 +53,52 @@ button.warn{background:#7a2230}
 label{font-size:12px;color:#9fb0d0}
 select{padding:6px;background:#0b0e16;color:#fff;border:1px solid #33405e;border-radius:4px}
 .hint{font-size:12px;color:#7d8bab;margin-top:12px;line-height:1.4}
-@media (prefers-reduced-motion:reduce){#goal.on,.sc.flash{animation-duration:.01s}}
+@media (prefers-reduced-motion:reduce){.evt.on,.nm.flash,.sc.flash{animation-duration:.01s}}
 </style></head>
 <body>
 <script>
 const OV=new URLSearchParams(location.search).has('overlay');
 document.body.className=OV?'ov':'ct';
-const KEY='rlcs_state_v1',bc='BroadcastChannel' in window?new BroadcastChannel('rlcs'):null;
-const DEF={n:['AZUL','NARANJA'],c:['#1f6fff','#ff7a1a'],l:['',''],s:[0,0],w:[0,0],bo:5,rem:300000,run:false,end:0,ev:0,evT:0,ap:true};
+const KEY='rlcs_state_v2',bc='BroadcastChannel' in window?new BroadcastChannel('rlcs'):null;
+const DEF={n:['AZUL','NARANJA'],c:['#14b8a6','#f26a1b'],l:['',''],s:[0,0],w:[0,0],bo:5,rem:300000,run:false,end:0,ev:0,evT:0,evK:'g',ap:true,h:'RLCS | CLUB KICK-OFF',p:[['','',''],['','','']]};
 let S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'));
 const $=id=>document.getElementById(id);
 const fmt=ms=>{const o=ms<0,s=o?Math.floor(-ms/1000):Math.ceil(ms/1000);return(o?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const cur=()=>S.run?S.end-Date.now():S.rem;
+const rs=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const txt=(el,v)=>{if(el.textContent!==String(v))el.textContent=v};
 
-function push(){localStorage.setItem(KEY,JSON.stringify(S));bc&&bc.postMessage(S);render();if(OV)return;}
+function push(){localStorage.setItem(KEY,JSON.stringify(S));bc&&bc.postMessage(S);render()}
 function render(){
-  document.documentElement.style.setProperty('--b',S.c[0]);
+  document.documentElement.style.setProperty('--c0',S.c[0]);document.documentElement.style.setProperty('--c1',S.c[1]);
   if(OV){
+    txt($('hd'),S.h);
     for(let i=0;i<2;i++){
-      const t=document.querySelector('.t'+i);t.style.setProperty('--c',S.c[i]);
-      $('n'+i).textContent=S.n[i];$('s'+i).textContent=S.s[i];$('s'+i).style.setProperty('--c',S.c[i]);
+      txt($('n'+i),S.n[i]);txt($('s'+i),S.s[i]);
       const lg=$('l'+i);if((lg.getAttribute('src')||'')!==S.l[i]){S.l[i]?lg.src=S.l[i]:lg.removeAttribute('src')}
-      const need=Math.ceil(S.bo/2);let h='';for(let k=0;k<need;k++)h+='<span class="pip'+(k<S.w[i]?' on':'')+'"></span>';$('p'+i).innerHTML=h;
+      const need=Math.ceil(S.bo/2);let h='';for(let k=0;k<need;k++)h+='<span class="pip k'+i+(k<S.w[i]?' on':'')+'"></span>';
+      if($('p'+i).dataset.h!==h){$('p'+i).innerHTML=h;$('p'+i).dataset.h=h}
+      const pl=S.p[i].filter(x=>x.trim()).map(x=>`<div class="pn k${i}">${x.replace(/[<&]/g,'')}</div>`).join('');
+      if($('pl'+i).dataset.h!==pl){$('pl'+i).innerHTML=pl;$('pl'+i).dataset.h=pl}
     }
-    $('bo').textContent='AL MEJOR DE '+S.bo;
   }else ctlRender();
 }
-function tick(){const ms=cur(),t=$(OV?'time':'ctime');if(!t)return;t.textContent=fmt(ms);
-  if(OV){t.className=(ms<0?'ot ':'')+(S.run?'':'stop')}}
-setInterval(tick,200);
+function tick(){const ms=cur(),t=$(OV?'time':'ctime');if(!t)return;txt(t,fmt(ms));
+  if(OV){const c=(ms<0?'ot ':'')+(S.run?'':'stop');if(t.className!==c)t.className=c}}
+setInterval(tick,250);
 
 /* ---------- OVERLAY ---------- */
 if(OV){
   let last=S.ev;
-  document.body.innerHTML=`<div id="sb">
-   ${[0,1].map(i=>`<div class="team t${i}" style="order:${i?3:1}"><img class="logo" id="l${i}" alt=""><div class="info"><div class="nm" id="n${i}"></div><div class="pips" id="p${i}"></div></div><div class="sc" id="s${i}"></div></div>`).join('')}
-   <div id="clk" style="order:2"><div id="time">5:00</div><div id="bo"></div></div></div>
-   <div id="goal"><div class="gt">¡GOL!</div><div class="gn"></div></div>`;
+  const side=i=>`<div class="nm k${i}" id="nm${i}"><span class="nt" id="n${i}"></span><div class="evt" id="e${i}"></div></div>`;
+  document.body.innerHTML=`<div id="sb"><div id="hd"></div><div id="row">${side(0)}
+   <div id="mid"><div id="cells"><div class="lg"><img id="l0" alt=""></div><div class="sc k0" id="s0"></div><div id="time"></div><div class="sc k1" id="s1"></div><div class="lg"><img id="l1" alt=""></div></div>
+   <div id="pp"><div class="ph k0" id="p0"></div><div class="ph k1" id="p1"></div></div></div>${side(1)}</div></div>
+   <div class="pl" id="pl0"></div><div class="pl" id="pl1"></div>`;
   const on=()=>{
-    if(S.ev!==last){last=S.ev;const i=S.evT,g=$('goal');g.style.setProperty('--gc',S.c[i]);g.querySelector('.gn').textContent=S.n[i];
-      g.classList.remove('on');void g.offsetWidth;g.classList.add('on');
-      const s=$('s'+i);s.classList.remove('flash');void s.offsetWidth;s.classList.add('flash')}
+    if(S.ev!==last){last=S.ev;const i=S.evT,g=S.evK==='g',e=$('e'+i);
+      e.textContent=g?'¡GOL!':'¡DEMO!';rs(e,'on');
+      if(g){rs($('nm'+i),'flash');rs($('s'+i),'flash')}}
     render();tick()};
   bc&&(bc.onmessage=e=>{S=e.data;on()});
   addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){S=JSON.parse(e.newValue);on()}});
@@ -105,11 +112,12 @@ else{
   const pause=()=>{if(S.run){S.rem=S.end-Date.now();S.run=false}go()};
   const setT=ms=>{S.rem=ms;if(S.run)S.end=Date.now()+ms;go()};
   const adj=d=>setT(cur()+d);
-  const goal=i=>{S.s[i]++;S.ev++;S.evT=i;if(S.ap&&S.run){S.rem=S.end-Date.now();S.run=false}go()};
+  const goal=i=>{S.s[i]++;S.ev++;S.evT=i;S.evK='g';if(S.ap&&S.run){S.rem=S.end-Date.now();S.run=false}go()};
+  const demo=i=>{S.ev++;S.evT=i;S.evK='d';go()};
   const logo=(i,f)=>{if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
-    const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
+    const k=Math.min(1,128/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.l[i]=c.toDataURL('image/png');go()};im.src=r.result};r.readAsDataURL(f)};
-  window.C={start,pause,setT,adj,goal,logo,go};
+  window.C={start,pause,setT,adj,goal,demo,logo,go};
   document.body.innerHTML=`
   <h2>Reloj</h2>
   <div class="card" style="--c:#fff"><div class="big-t" id="ctime"></div>
@@ -118,24 +126,29 @@ else{
    <div class="row"><input type="text" id="tin" value="5:00" style="width:80px"><button onclick="C.setT(parse($('tin').value))">Poner</button><button onclick="C.setT(300000)">5:00</button><button onclick="C.setT(0)">0:00</button></div>
    <label><input type="checkbox" id="ap" onchange="S.ap=this.checked;C.go()"> Frenar reloj al marcar gol</label></div>
   <h2>Equipos</h2><div class="g2" id="teams"></div>
-  <h2>Serie</h2><div class="card" style="--c:#fff"><div class="row"><label>Formato:</label>
+  <h2>Serie y texto</h2><div class="card" style="--c:#fff">
+   <input type="text" id="hin" placeholder="Texto superior" oninput="S.h=this.value;C.go()">
+   <div class="row"><label>Formato:</label>
    <select id="bo" onchange="S.bo=+this.value;C.go()">${[1,3,5,7,9].map(n=>`<option value="${n}">Al mejor de ${n}</option>`).join('')}</select>
-   <button class="warn" onclick="if(confirm('¿Nuevo partido? Pone goles en 0 y reloj en 5:00 (la serie se mantiene)')){S.s=[0,0];S.rem=300000;S.run=false;C.go()}">Nuevo juego</button>
+   <button class="warn" onclick="if(confirm('¿Nuevo juego? Goles en 0 y reloj en 5:00 (la serie se mantiene)')){S.s=[0,0];S.rem=300000;S.run=false;C.go()}">Nuevo juego</button>
    <button class="warn" onclick="if(confirm('¿Reiniciar serie y todo?')){S.s=[0,0];S.w=[0,0];S.rem=300000;S.run=false;C.go()}">Reiniciar serie</button></div></div>
-  <p class="hint">Overlay para OBS: misma dirección con <b>?overlay</b> al final (Fuente de navegador, 1920×1080). Este panel va como Dock de navegador personalizado en OBS.</p>`;
+  <p class="hint">Overlay para OBS: la misma dirección con <b>?overlay</b> al final (Fuente de navegador, 1920×1080). Este panel va como Dock de navegador personalizado. Los jugadores solo se muestran si escribís su nombre.</p>`;
   window.parse=v=>{const p=v.split(':').map(Number);return((p.length>1?p[0]*60+p[1]:p[0])||0)*1000};
-  $('teams').innerHTML=[0,1].map(i=>`<div class="card" id="c${i}"><input type="text" id="in${i}" placeholder="Nombre" oninput="S.n[${i}]=this.value;C.go()">
+  $('teams').innerHTML=[0,1].map(i=>`<div class="card k${i}" id="c${i}"><input type="text" id="in${i}" placeholder="Nombre" oninput="S.n[${i}]=this.value;C.go()">
    <input type="color" id="co${i}" oninput="S.c[${i}]=this.value;C.go()">
    <input type="text" id="lu${i}" placeholder="URL del escudo (o subí archivo)" onchange="S.l[${i}]=this.value;C.go()">
    <input type="file" accept="image/*" onchange="C.logo(${i},this.files[0])" style="width:100%;font-size:12px">
+   ${[0,1,2].map(k=>`<input type="text" id="pa${i}${k}" placeholder="Jugador ${k+1}" oninput="S.p[${i}][${k}]=this.value;C.go()">`).join('')}
    <div class="big-t" id="cs${i}"></div>
-   <div class="row"><button class="gol big" id="g${i}" onclick="C.goal(${i})">⚽ GOL</button><button onclick="S.s[${i}]=Math.max(0,S.s[${i}]-1);C.go()">−1 gol</button></div>
+   <div class="row"><button class="gol big" onclick="C.goal(${i})">⚽ GOL</button><button class="big" onclick="C.demo(${i})">💥 Demo</button><button onclick="S.s[${i}]=Math.max(0,S.s[${i}]-1);C.go()">−1 gol</button></div>
    <div class="row"><label>Series:</label><b id="cw${i}"></b><button onclick="S.w[${i}]=Math.min(Math.ceil(S.bo/2),S.w[${i}]+1);C.go()">+1</button><button onclick="S.w[${i}]=Math.max(0,S.w[${i}]-1);C.go()">−1</button></div></div>`).join('');
+  const setv=(id,v)=>{const e=$(id);if(document.activeElement!==e)e.value=v};
   window.ctlRender=()=>{
-    for(let i=0;i<2;i++){const c=$('c'+i);c.style.setProperty('--c',S.c[i]);
-      if(document.activeElement!==$('in'+i))$('in'+i).value=S.n[i];$('co'+i).value=S.c[i];
-      $('lu'+i).value=S.l[i].startsWith('data:')?'':S.l[i];$('cs'+i).textContent=S.s[i];$('cw'+i).textContent=S.w[i];$('g'+i).style.setProperty('--c',S.c[i])}
-    $('bo').value=S.bo;$('ap').checked=S.ap;tick()};
+    for(let i=0;i<2;i++){
+      setv('in'+i,S.n[i]);$('co'+i).value=S.c[i];setv('lu'+i,S.l[i].startsWith('data:')?'':S.l[i]);
+      for(let k=0;k<3;k++)setv('pa'+i+k,S.p[i][k]);
+      $('cs'+i).textContent=S.s[i];$('cw'+i).textContent=S.w[i]}
+    setv('hin',S.h);$('bo').value=S.bo;$('ap').checked=S.ap;tick()};
   render();tick();push();
 }
 </script></body></html>
